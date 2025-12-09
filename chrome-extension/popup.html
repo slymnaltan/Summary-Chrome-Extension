@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sayfa Özet Asistanı</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <button id="closeBtn" class="close-btn">✕</button>
+    
+    <h1>📄 Sayfa Özet Asistanı</h1>
+    
+    <button id="analyzeBtn" class="btn btn-primary">
+      🔍 Sayfayı Analiz Et
+    </button>
+    
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Sayfa analiz ediliyor...</p>
+    </div>
+    
+    <div id="results" class="results hidden">
+      <h2>📝 Özet</h2>
+      <div id="summary" class="summary-box"></div>
+      
+      <h2>⭐ Önemli Noktalar</h2>
+      <ul id="keypoints" class="keypoints-list"></ul>
+      
+      <div class="action-buttons">
+        <button id="downloadPdfBtn" class="btn btn-success">
+          📥 PDF İndir
+        </button>
+        <button id="playAudioBtn" class="btn btn-secondary">
+          🔊 Sesli Dinle
+        </button>
+      </div>
+      
+      <div id="audioControls" class="audio-controls hidden">
+        <audio id="audioPlayer"></audio>
+        <div class="audio-buttons">
+          <button id="playBtn" class="audio-btn">▶️</button>
+          <button id="pauseBtn" class="audio-btn hidden">⏸️</button>
+          <button id="stopBtn" class="audio-btn">⏹️</button>
+        </div>
+        <div class="audio-progress">
+          <span id="currentTime">0:00</span>
+          <input type="range" id="progressBar" min="0" max="100" value="0">
+          <span id="duration">0:00</span>
+        </div>
+      </div>
+    </div>
+    
+    <div id="error" class="error hidden"></div>
+  </div>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
